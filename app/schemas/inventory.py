@@ -5,7 +5,6 @@ from datetime import datetime
 
 class StockTransactionCreate(BaseModel):
     product_id: int = Field(..., gt=0)
-    user_id: int = Field(..., gt=0)
     transaction_type: Literal["IN", "OUT"]
     quantity: int = Field(..., gt=0)
 

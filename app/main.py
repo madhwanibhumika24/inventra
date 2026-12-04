@@ -3,10 +3,13 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from app.database import get_db
+
 from app.routes.products import router as product_router
 from app.routes.categories import router as category_router
 from app.routes.suppliers import router as supplier_router
 from app.routes.inventory import router as inventory_router
+from app.routes.auth import router as auth_router
+
 
 app = FastAPI(
     title="Inventra API",
@@ -14,7 +17,9 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
 # Register all routers
+app.include_router(auth_router)
 app.include_router(product_router)
 app.include_router(category_router)
 app.include_router(supplier_router)

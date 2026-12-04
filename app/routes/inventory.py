@@ -2,12 +2,15 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.models.user import User
 from app.models.transaction import InventoryTransaction
 from app.schemas.inventory import (
     StockTransactionCreate,
     StockTransactionResponse
 )
 from app.services.inventory_service import process_stock_transaction
+from app.routes.auth import get_current_user
+
 
 router = APIRouter(
     prefix="/inventory",
@@ -23,17 +26,25 @@ router = APIRouter(
 )
 def create_transaction(
     transaction: StockTransactionCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
-    return process_stock_transaction(transaction, db)
+    return process_stock_transaction(
+        transaction_data=transaction,
+        user_id=current_user.id,
+        db=db
+    )
 
 
-# Get All Inventory Transactions
+# Get All Transactions
 @router.get(
     "/transactions",
     response_model=list[StockTransactionResponse]
 )
-def get_transactions(db: Session = Depends(get_db)):
+def get_transactions(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
     return (
         db.query(InventoryTransaction)
         .order_by(InventoryTransaction.created_at.desc())
@@ -41,14 +52,15 @@ def get_transactions(db: Session = Depends(get_db)):
     )
 
 
-# Get Transactions for a Specific Product
+# Get Product Transaction History
 @router.get(
     "/products/{product_id}/transactions",
     response_model=list[StockTransactionResponse]
 )
 def get_product_transactions(
     product_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     return (
         db.query(InventoryTransaction)
