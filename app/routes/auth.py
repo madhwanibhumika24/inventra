@@ -1,3 +1,4 @@
+
 from fastapi import (
     APIRouter,
     Depends,
@@ -30,7 +31,6 @@ router = APIRouter(
 bearer_scheme = HTTPBearer()
 
 
-# User Registration
 @router.post(
     "/register",
     response_model=UserResponse,
@@ -62,7 +62,6 @@ def register_user(
         db.add(new_user)
         db.commit()
         db.refresh(new_user)
-
         return new_user
 
     except Exception:
@@ -73,7 +72,6 @@ def register_user(
         )
 
 
-# User Login
 @router.post(
     "/login",
     response_model=TokenResponse
@@ -111,13 +109,11 @@ def login_user(
     }
 
 
-# Get Current Authenticated User
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     db: Session = Depends(get_db)
 ):
     token = credentials.credentials
-
     payload = decode_access_token(token)
 
     if not payload:
@@ -156,7 +152,18 @@ def get_current_user(
     return user
 
 
-# Get Logged-in User Details
+def require_admin(
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin privileges required"
+        )
+
+    return current_user
+
+
 @router.get(
     "/me",
     response_model=UserResponse

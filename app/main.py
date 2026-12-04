@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -9,6 +10,7 @@ from app.routes.categories import router as category_router
 from app.routes.suppliers import router as supplier_router
 from app.routes.inventory import router as inventory_router
 from app.routes.auth import router as auth_router
+from app.routes.auth import get_current_user
 
 
 app = FastAPI(
@@ -18,11 +20,26 @@ app = FastAPI(
 )
 
 
-# Register all routers
+# Authentication routes remain public
 app.include_router(auth_router)
-app.include_router(product_router)
-app.include_router(category_router)
-app.include_router(supplier_router)
+
+# Product, Category and Supplier APIs require JWT authentication
+app.include_router(
+    product_router,
+    dependencies=[Depends(get_current_user)]
+)
+
+app.include_router(
+    category_router,
+    dependencies=[Depends(get_current_user)]
+)
+
+app.include_router(
+    supplier_router,
+    dependencies=[Depends(get_current_user)]
+)
+
+# Inventory routes already have JWT authentication
 app.include_router(inventory_router)
 
 
