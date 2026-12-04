@@ -1,0 +1,273 @@
+
+/* INVENTRA - LOW STOCK PAGE */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.page-heading h2 {
+    color: #192d4e;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: #8994a5;
+    font-size: 14px;
+}
+
+.primary-button,
+.secondary-button {
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    background: #2864e8;
+    color: #fff;
+    border: 1px solid #2864e8;
+}
+
+.secondary-button {
+    background: #fff;
+    color: #43536a;
+    border: 1px solid #e0e5ed;
+}
+
+.secondary-button:hover {
+    background: #f1f5fc;
+}
+
+/* SUMMARY */
+
+.low-stock-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.low-stock-summary .summary-box {
+    background: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-box span {
+    color: #8792a1;
+    font-size: 13px;
+}
+
+.summary-box strong {
+    color: #192d4e;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* TOOLBAR */
+
+.low-stock-toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 20px;
+}
+
+.low-stock-toolbar input,
+.low-stock-toolbar select {
+    height: 53px;
+    padding: 0 16px;
+    background: #fff;
+    border: 1px solid #e1e6ee;
+    border-radius: 9px;
+    color: #34425a;
+    font-size: 14px;
+    outline: none;
+}
+
+.low-stock-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.low-stock-toolbar select {
+    min-width: 190px;
+}
+
+.low-stock-toolbar input:focus,
+.low-stock-toolbar select:focus {
+    border-color: #3478ed;
+    box-shadow: 0 0 0 3px rgba(52, 120, 237, 0.09);
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+}
+
+.low-stock-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.low-stock-table thead {
+    background: #f9fafc;
+}
+
+.low-stock-table th {
+    padding: 18px;
+    color: #69778a;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.low-stock-table td {
+    padding: 17px 18px;
+    color: #647184;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.low-stock-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.low-stock-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATUS BADGES */
+
+.stock-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.stock-status.low {
+    color: #a56a00;
+    background: #fff5dc;
+}
+
+.stock-status.out {
+    color: #c43d50;
+    background: #fff0f1;
+}
+
+.stock-status.normal {
+    color: #16804b;
+    background: #e9f8ef;
+}
+
+.shortage-value {
+    color: #c43d50 !important;
+    font-weight: 700;
+}
+
+.restock-button {
+    padding: 7px 12px;
+    border: 1px solid #d9e5ff;
+    border-radius: 7px;
+    background: #edf4ff;
+    color: #2864e8;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.restock-button:hover {
+    background: #2864e8;
+    color: #fff;
+}
+
+.empty-state {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #929baa !important;
+}
+
+.table-note {
+    margin-top: 14px;
+    color: #929baa;
+    font-size: 13px;
+}
+
+/* MESSAGES */
+
+.page-message {
+    display: none;
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.page-message.visible {
+    display: block;
+}
+
+.page-message.success {
+    color: #167647;
+    background: #eaf8f0;
+    border: 1px solid #ccebd8;
+}
+
+.page-message.error {
+    color: #c73549;
+    background: #fff0f1;
+    border: 1px solid #f7d5da;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .low-stock-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .low-stock-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .low-stock-toolbar {
+        flex-direction: column;
+    }
+
+    .low-stock-toolbar input,
+    .low-stock-toolbar select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

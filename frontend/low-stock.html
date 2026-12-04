@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventra | Low Stock</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/low-stock.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="assets/inventra-logo.png" alt="Inventra">
+            <div>
+                <strong>Inventra</strong>
+                <span>Inventory Management</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="products.html" class="nav-link"><span>▣</span> Products</a>
+            <a href="categories.html" class="nav-link"><span>▤</span> Categories</a>
+            <a href="suppliers.html" class="nav-link"><span>♧</span> Suppliers</a>
+            <a href="inventory.html" class="nav-link"><span>⇄</span> Inventory</a>
+            <a href="low-stock.html" class="nav-link active"><span>⚠</span> Low Stock</a>
+            <a href="reports.html" class="nav-link"><span>▥</span> Reports</a>
+        </nav>
+
+        <div class="nav-label admin-only">ADMINISTRATION</div>
+        <nav class="sidebar-nav admin-only">
+            <a href="users.html" class="nav-link"><span>♙</span> User Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="avatar" id="sidebarAvatar">U</div>
+                <div class="profile-info">
+                    <strong id="sidebarName">Loading...</strong>
+                    <span id="sidebarRole">User</span>
+                </div>
+            </div>
+            <button id="logoutButton" class="logout-button">⇥ <span>Sign Out</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Low Stock</p>
+                <h1>Low Stock</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="role-badge" id="roleBadge">Loading...</span>
+                <div class="avatar top-avatar" id="topAvatar">U</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Low Stock Monitoring</h2>
+                    <p>Monitor products that need replenishment.</p>
+                </div>
+
+                <button class="secondary-button" id="refreshLowStock">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="pageMessage" class="page-message"></div>
+
+            <div class="low-stock-summary">
+                <div class="summary-box">
+                    <span>Low Stock Products</span>
+                    <strong id="lowStockCount">0</strong>
+                </div>
+
+                <div class="summary-box">
+                    <span>Out of Stock</span>
+                    <strong id="outOfStockCount">0</strong>
+                </div>
+
+                <div class="summary-box">
+                    <span>Total Shortage Units</span>
+                    <strong id="shortageCount">0</strong>
+                </div>
+            </div>
+
+            <div class="low-stock-toolbar">
+                <input
+                    type="search"
+                    id="lowStockSearch"
+                    placeholder="Search by product name or SKU..."
+                >
+
+                <select id="severityFilter">
+                    <option value="all">All Alerts</option>
+                    <option value="out">Out of Stock</option>
+                    <option value="low">Low Stock</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="activity-table low-stock-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Current Quantity</th>
+                            <th>Minimum Stock</th>
+                            <th>Shortage</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lowStockTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Loading low stock products...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-note" id="tableNote"></p>
+
+        </section>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/low-stock.js"></script>
+
+</body>
+</html>

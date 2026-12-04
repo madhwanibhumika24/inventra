@@ -9,7 +9,7 @@ from app.schemas.product import (
     ProductUpdate,
     ProductResponse
 )
-from app.routes.auth import require_admin
+from app.routes.auth import require_admin, get_current_user
 
 
 router = APIRouter(
@@ -47,17 +47,27 @@ def create_product(
     return new_product
 
 
-# Get All Products - Authenticated users
-@router.get("/", response_model=list[ProductResponse])
-def get_products(db: Session = Depends(get_db)):
+# Get All Products - Admin and Staff
+@router.get(
+    "/",
+    response_model=list[ProductResponse]
+)
+def get_products(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
     return db.query(Product).all()
 
 
-# Get Product by ID - Authenticated users
-@router.get("/{product_id}", response_model=ProductResponse)
+# Get Product by ID - Admin and Staff
+@router.get(
+    "/{product_id}",
+    response_model=ProductResponse
+)
 def get_product(
     product_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
     product = db.query(Product).filter(
         Product.id == product_id
@@ -73,7 +83,10 @@ def get_product(
 
 
 # Update Product - Admin only
-@router.put("/{product_id}", response_model=ProductResponse)
+@router.put(
+    "/{product_id}",
+    response_model=ProductResponse
+)
 def update_product(
     product_id: int,
     updated_data: ProductUpdate,

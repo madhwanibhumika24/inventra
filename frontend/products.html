@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventra | Products</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="assets/inventra-logo.png" alt="Inventra">
+            <div>
+                <strong>Inventra</strong>
+                <span>Inventory Management</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="products.html" class="nav-link active"><span>▣</span> Products</a>
+            <a href="categories.html" class="nav-link"><span>▤</span> Categories</a>
+            <a href="suppliers.html" class="nav-link"><span>♧</span> Suppliers</a>
+            <a href="inventory.html" class="nav-link"><span>⇄</span> Inventory</a>
+            <a href="low-stock.html" class="nav-link"><span>⚠</span> Low Stock</a>
+            <a href="reports.html" class="nav-link"><span>▥</span> Reports</a>
+        </nav>
+
+        <div class="nav-label admin-only">ADMINISTRATION</div>
+        <nav class="sidebar-nav admin-only">
+            <a href="users.html" class="nav-link"><span>♙</span> User Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="avatar" id="sidebarAvatar">U</div>
+                <div class="profile-info">
+                    <strong id="sidebarName">Loading...</strong>
+                    <span id="sidebarRole">User</span>
+                </div>
+            </div>
+            <button id="logoutButton" class="logout-button">⇥ <span>Sign Out</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Products</p>
+                <h1>Products</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="role-badge" id="roleBadge">Loading...</span>
+                <div class="avatar top-avatar" id="topAvatar">U</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Product Catalogue</h2>
+                    <p>Manage and monitor your inventory products.</p>
+                </div>
+                <button class="primary-button admin-only" id="addProductButton">
+                    + Add Product
+                </button>
+            </div>
+
+            <div id="pageMessage" class="page-message"></div>
+
+            <div class="product-toolbar">
+                <input
+                    type="search"
+                    id="productSearch"
+                    placeholder="Search by product name or SKU..."
+                >
+                <select id="stockFilter">
+                    <option value="all">All Stock</option>
+                    <option value="low">Low Stock</option>
+                    <option value="available">Available</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+                <button class="secondary-button" id="refreshProducts">↻ Refresh</button>
+            </div>
+
+            <div class="product-summary">
+                <div class="summary-box">
+                    <span>Total Products</span>
+                    <strong id="productCount">0</strong>
+                </div>
+                <div class="summary-box">
+                    <span>Total Units</span>
+                    <strong id="unitCount">0</strong>
+                </div>
+                <div class="summary-box">
+                    <span>Low Stock</span>
+                    <strong id="lowStockCount">0</strong>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="activity-table product-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Min. Stock</th>
+                            <th>Status</th>
+                            <th class="admin-only">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-note" id="tableNote"></p>
+        </section>
+    </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+    <div class="product-modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add Product</h2>
+                <p>Enter the product information below.</p>
+            </div>
+            <button class="modal-close" id="closeModalButton" type="button">×</button>
+        </div>
+
+        <form id="productForm">
+
+            <div class="modal-grid">
+
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input id="productName" type="text" minlength="2" maxlength="150" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productSku">SKU *</label>
+                    <input id="productSku" type="text" minlength="2" maxlength="50" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Price (₹) *</label>
+                    <input id="productPrice" type="number" min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productQuantity">Quantity</label>
+                    <input id="productQuantity" type="number" min="0" step="1" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="minimumStock">Minimum Stock Level</label>
+                    <input id="minimumStock" type="number" min="0" step="1" value="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory">
+                        <option value="">No Category</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="productSupplier">Supplier</label>
+                    <select id="productSupplier">
+                        <option value="">No Supplier</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelProductButton">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-button" id="saveProductButton">
+                    Save Product
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+
+</body>
+</html>

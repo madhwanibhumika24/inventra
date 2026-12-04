@@ -1,4 +1,5 @@
 ﻿from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
@@ -21,38 +22,68 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
+# CORS Configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+
+# Static Files
 app.mount(
     "/static",
     StaticFiles(directory="app/static"),
     name="static"
 )
 
+
+# Authentication Routes
 app.include_router(auth_router)
 
+
+# Product Routes
 app.include_router(
     product_router,
     dependencies=[Depends(get_current_user)]
 )
 
+
+# Category Routes
 app.include_router(
     category_router,
     dependencies=[Depends(get_current_user)]
 )
 
+
+# Supplier Routes
 app.include_router(
     supplier_router,
     dependencies=[Depends(get_current_user)]
 )
 
+
+# Inventory Routes
 app.include_router(inventory_router)
+
+
+# Reports Routes
 app.include_router(reports_router)
 
 
+# Existing Reports UI
 @app.get("/reports-ui", include_in_schema=False)
 def reports_dashboard():
     return FileResponse("app/static/reports.html")
 
 
+# Root Endpoint
 @app.get("/")
 def root():
     return {
@@ -61,6 +92,7 @@ def root():
     }
 
 
+# Application Health Check
 @app.get("/health")
 def health_check():
     return {
@@ -69,6 +101,7 @@ def health_check():
     }
 
 
+# Database Health Check
 @app.get("/health/database")
 def database_health(db: Session = Depends(get_db)):
     try:

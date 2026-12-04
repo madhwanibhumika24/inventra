@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventra | Create Account</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <main class="auth-page register-page">
+
+        <div class="auth-container register-container">
+
+            <div class="auth-card register-card">
+
+                <img
+                    src="assets/inventra-logo.png"
+                    alt="Inventra Logo"
+                    class="auth-logo"
+                >
+
+                <h1 class="auth-title">Create Account</h1>
+
+                <p class="auth-subtitle">
+                    Create an account for your Inventra workspace.
+                </p>
+
+                <div id="registerMessage" class="auth-message"></div>
+
+                <form id="registerForm" class="auth-form">
+
+                    <div class="register-grid">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter your full name"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="registerRole">Account Role</label>
+
+                            <select id="registerRole" required>
+                                <option value="staff" selected>Staff</option>
+                                <option value="admin">Admin</option>
+                            </select>
+
+                            <small class="role-help">
+                                Admin account creation requires an existing
+                                Admin to be logged in.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Minimum 8 characters"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="registerButton"
+                        class="auth-button"
+                    >
+                        Create Account
+                    </button>
+
+                </form>
+
+                <div class="auth-footer">
+                    Already registered?
+                    <a href="login.html">Sign in</a>
+                </div>
+
+            </div>
+
+            <p class="register-note">
+                Secure inventory management with Inventra
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/register.js"></script>
+
+</body>
+</html>
