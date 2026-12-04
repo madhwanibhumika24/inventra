@@ -1,0 +1,137 @@
+
+/* =========================================
+   INVENTRA - CATEGORIES
+========================================= */
+
+.category-toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 20px;
+}
+
+.category-toolbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #e0e5ed;
+    border-radius: 9px;
+    background: #fff;
+    outline: none;
+    font-size: 14px;
+}
+
+.category-toolbar input:focus {
+    border-color: #4d7fe8;
+    box-shadow: 0 0 0 3px rgba(77, 127, 232, 0.1);
+}
+
+.category-summary {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.category-table {
+    width: 100%;
+    min-width: 650px;
+}
+
+.category-table th,
+.category-table td {
+    padding: 17px 18px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.category-table th {
+    white-space: nowrap;
+}
+
+.category-name-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.category-name-cell strong {
+    color: #1b2c4b;
+    font-size: 14px;
+}
+
+.category-name-cell small {
+    color: #929baa;
+    font-size: 12px;
+}
+
+.category-description {
+    color: #687386;
+    font-size: 13px;
+    max-width: 380px;
+    line-height: 1.5;
+}
+
+.category-modal {
+    width: min(500px, 94%);
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(15, 35, 65, 0.18);
+}
+
+.category-modal .form-group {
+    margin-bottom: 18px;
+}
+
+.category-modal .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34425a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.category-modal .form-group input,
+.category-modal .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #dfe5ee;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.category-modal .form-group input:focus,
+.category-modal .form-group textarea:focus {
+    border-color: #4d7fe8;
+    box-shadow: 0 0 0 3px rgba(77, 127, 232, 0.1);
+}
+
+.category-modal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.category-modal .modal-actions button {
+    min-height: 40px;
+}
+
+@media (max-width: 650px) {
+
+    .category-toolbar {
+        flex-direction: column;
+    }
+
+    .category-toolbar button {
+        width: 100%;
+    }
+
+    .category-modal {
+        padding: 18px;
+    }
+}
