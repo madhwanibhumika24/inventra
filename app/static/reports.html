@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventra | Inventory Reports</title>
+    <link rel="stylesheet" href="/static/reports.css">
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="brand-logo">I</div>
+        <h1>Welcome to Inventra</h1>
+        <p class="muted">Sign in to access inventory reports</p>
+
+        <form id="loginForm">
+            <label>Email address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="primary-btn full-btn">Sign In</button>
+            <p id="loginError" class="error"></p>
+        </form>
+    </div>
+</div>
+
+<div class="app-layout" id="dashboardScreen" hidden>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">I</div>
+            <div>
+                <h2>INVENTRA</h2>
+                <span>Inventory Management</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <div class="nav-item active">▦ &nbsp; Reports Dashboard</div>
+        <div class="nav-item">▤ &nbsp; Inventory Overview</div>
+        <div class="nav-item">⇄ &nbsp; Stock Transactions</div>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">I</div>
+            <div class="user-info">
+                <strong id="userName">Inventory User</strong>
+                <span>Authenticated</span>
+            </div>
+            <button class="logout-btn" id="logoutBtn" title="Logout">↗</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Reports</div>
+                <h1>Reports Dashboard</h1>
+            </div>
+            <button class="download-btn" id="downloadBtn">
+                <span>↓</span> Download PDF Report
+            </button>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Inventory Overview</h2>
+                <p>Monitor your inventory performance and stock movements.</p>
+            </div>
+            <div class="live-status"><span></span> Live Database Data</div>
+        </section>
+
+        <div class="error-banner" id="dashboardError" hidden></div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Products</span>
+                    <div class="stat-icon blue">▦</div>
+                </div>
+                <h2 id="totalProducts">--</h2>
+                <p>Registered products</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Available Stock</span>
+                    <div class="stat-icon purple">▤</div>
+                </div>
+                <h2 id="totalStock">--</h2>
+                <p>Total available units</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Inventory Value</span>
+                    <div class="stat-icon green">₹</div>
+                </div>
+                <h2 id="inventoryValue">--</h2>
+                <p>Current stock valuation</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Low Stock Items</span>
+                    <div class="stat-icon orange">!</div>
+                </div>
+                <h2 id="lowStock">--</h2>
+                <p>Products requiring attention</p>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Stock Movement</h2>
+                <p>Summary of inventory transactions</p>
+            </div>
+        </section>
+
+        <section class="movement-grid">
+            <div class="movement-card">
+                <div class="movement-heading">
+                    <div class="movement-icon in">↓</div>
+                    <span class="movement-label">Stock IN</span>
+                </div>
+                <h2 id="stockInOps">--</h2>
+                <p>Total IN operations</p>
+                <div class="movement-total">
+                    <span>Total units added</span>
+                    <strong id="stockInUnits">--</strong>
+                </div>
+            </div>
+
+            <div class="movement-card">
+                <div class="movement-heading">
+                    <div class="movement-icon out">↑</div>
+                    <span class="movement-label">Stock OUT</span>
+                </div>
+                <h2 id="stockOutOps">--</h2>
+                <p>Total OUT operations</p>
+                <div class="movement-total">
+                    <span>Total units removed</span>
+                    <strong id="stockOutUnits">--</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Report Generation</h2>
+                <p>Generate a detailed PDF report from your inventory data.</p>
+            </div>
+        </section>
+
+        <section class="report-card">
+            <div class="pdf-icon">PDF</div>
+            <div class="report-details">
+                <h3>Complete Inventory Report</h3>
+                <p>Includes inventory summary, product details, stock movements, low-stock status and recent transactions.</p>
+                <span class="report-meta">PDF document · Generated from live database</span>
+            </div>
+            <button class="secondary-btn" id="downloadBtnBottom">↓ Download PDF</button>
+        </section>
+
+        <footer>
+            <span>© 2026 Inventra Inventory Management System</span>
+            <span>Secure Reports Dashboard</span>
+        </footer>
+    </main>
+</div>
+
+<script src="/static/reports.js"></script>
+</body>
+</html>

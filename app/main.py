@@ -1,5 +1,6 @@
-
-from fastapi import FastAPI, Depends, HTTPException
+﻿from fastapi import FastAPI, Depends, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
@@ -11,6 +12,7 @@ from app.routes.suppliers import router as supplier_router
 from app.routes.inventory import router as inventory_router
 from app.routes.auth import router as auth_router
 from app.routes.auth import get_current_user
+from app.routes.reports import router as reports_router
 
 
 app = FastAPI(
@@ -19,11 +21,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.mount(
+    "/static",
+    StaticFiles(directory="app/static"),
+    name="static"
+)
 
-# Authentication routes remain public
 app.include_router(auth_router)
 
-# Product, Category and Supplier APIs require JWT authentication
 app.include_router(
     product_router,
     dependencies=[Depends(get_current_user)]
@@ -39,8 +44,13 @@ app.include_router(
     dependencies=[Depends(get_current_user)]
 )
 
-# Inventory routes already have JWT authentication
 app.include_router(inventory_router)
+app.include_router(reports_router)
+
+
+@app.get("/reports-ui", include_in_schema=False)
+def reports_dashboard():
+    return FileResponse("app/static/reports.html")
 
 
 @app.get("/")

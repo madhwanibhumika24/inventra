@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -8,6 +9,8 @@ from app.schemas.supplier import (
     SupplierUpdate,
     SupplierResponse
 )
+from app.routes.auth import require_admin, get_current_user
+
 
 router = APIRouter(
     prefix="/suppliers",
@@ -15,11 +18,11 @@ router = APIRouter(
 )
 
 
-# Create Supplier
 @router.post(
     "/",
     response_model=SupplierResponse,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_admin)]
 )
 def create_supplier(
     supplier: SupplierCreate,
@@ -33,11 +36,10 @@ def create_supplier(
         if existing:
             raise HTTPException(
                 status_code=400,
-                detail="Supplier with this email already exists"
+                detail="Supplier email already exists"
             )
 
     new_supplier = Supplier(**supplier.model_dump())
-
     db.add(new_supplier)
     db.commit()
     db.refresh(new_supplier)
@@ -45,17 +47,25 @@ def create_supplier(
     return new_supplier
 
 
-# Get All Suppliers
-@router.get("/", response_model=list[SupplierResponse])
-def get_suppliers(db: Session = Depends(get_db)):
+@router.get(
+    "/",
+    response_model=list[SupplierResponse]
+)
+def get_suppliers(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
     return db.query(Supplier).all()
 
 
-# Get Supplier by ID
-@router.get("/{supplier_id}", response_model=SupplierResponse)
+@router.get(
+    "/{supplier_id}",
+    response_model=SupplierResponse
+)
 def get_supplier(
     supplier_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
     supplier = db.query(Supplier).filter(
         Supplier.id == supplier_id
@@ -70,11 +80,14 @@ def get_supplier(
     return supplier
 
 
-# Update Supplier
-@router.put("/{supplier_id}", response_model=SupplierResponse)
+@router.put(
+    "/{supplier_id}",
+    response_model=SupplierResponse,
+    dependencies=[Depends(require_admin)]
+)
 def update_supplier(
     supplier_id: int,
-    data: SupplierUpdate,
+    updated_data: SupplierUpdate,
     db: Session = Depends(get_db)
 ):
     supplier = db.query(Supplier).filter(
@@ -87,21 +100,21 @@ def update_supplier(
             detail="Supplier not found"
         )
 
-    update_data = data.model_dump(exclude_unset=True)
+    update_values = updated_data.model_dump(exclude_unset=True)
 
-    if update_data.get("email"):
+    if update_values.get("email"):
         duplicate = db.query(Supplier).filter(
-            Supplier.email == update_data["email"],
+            Supplier.email == update_values["email"],
             Supplier.id != supplier_id
         ).first()
 
         if duplicate:
             raise HTTPException(
                 status_code=400,
-                detail="Email is already used by another supplier"
+                detail="Supplier email already exists"
             )
 
-    for key, value in update_data.items():
+    for key, value in update_values.items():
         setattr(supplier, key, value)
 
     db.commit()
@@ -110,8 +123,10 @@ def update_supplier(
     return supplier
 
 
-# Delete Supplier
-@router.delete("/{supplier_id}")
+@router.delete(
+    "/{supplier_id}",
+    dependencies=[Depends(require_admin)]
+)
 def delete_supplier(
     supplier_id: int,
     db: Session = Depends(get_db)
@@ -135,6 +150,4 @@ def delete_supplier(
     db.delete(supplier)
     db.commit()
 
-    return {
-        "message": "Supplier deleted successfully"
-    }
+    return {"message": "Supplier deleted successfully"}

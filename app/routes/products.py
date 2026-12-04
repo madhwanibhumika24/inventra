@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -8,13 +9,26 @@ from app.schemas.product import (
     ProductUpdate,
     ProductResponse
 )
+from app.routes.auth import require_admin
 
-router = APIRouter(prefix="/products", tags=["Products"])
+
+router = APIRouter(
+    prefix="/products",
+    tags=["Products"]
+)
 
 
-# Create Product
-@router.post("/", response_model=ProductResponse, status_code=status.HTTP_201_CREATED)
-def create_product(product: ProductCreate, db: Session = Depends(get_db)):
+# Create Product - Admin only
+@router.post(
+    "/",
+    response_model=ProductResponse,
+    status_code=status.HTTP_201_CREATED
+)
+def create_product(
+    product: ProductCreate,
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
     existing_product = db.query(Product).filter(
         Product.sku == product.sku
     ).first()
@@ -33,30 +47,16 @@ def create_product(product: ProductCreate, db: Session = Depends(get_db)):
     return new_product
 
 
-# Get All Products
+# Get All Products - Authenticated users
 @router.get("/", response_model=list[ProductResponse])
 def get_products(db: Session = Depends(get_db)):
     return db.query(Product).all()
 
 
-# Get Product by ID
+# Get Product by ID - Authenticated users
 @router.get("/{product_id}", response_model=ProductResponse)
-def get_product(product_id: int, db: Session = Depends(get_db)):
-    product = db.query(Product).filter(
-        Product.id == product_id
-    ).first()
-
-    if not product:
-        raise HTTPException(status_code=404, detail="Product not found")
-
-    return product
-
-
-# Update Product
-@router.put("/{product_id}", response_model=ProductResponse)
-def update_product(
+def get_product(
     product_id: int,
-    updated_data: ProductUpdate,
     db: Session = Depends(get_db)
 ):
     product = db.query(Product).filter(
@@ -64,7 +64,31 @@ def update_product(
     ).first()
 
     if not product:
-        raise HTTPException(status_code=404, detail="Product not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+
+    return product
+
+
+# Update Product - Admin only
+@router.put("/{product_id}", response_model=ProductResponse)
+def update_product(
+    product_id: int,
+    updated_data: ProductUpdate,
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
+    product = db.query(Product).filter(
+        Product.id == product_id
+    ).first()
+
+    if not product:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
 
     update_values = updated_data.model_dump(exclude_unset=True)
 
@@ -77,15 +101,28 @@ def update_product(
     return product
 
 
-# Delete Product
+# Delete Product - Admin only
 @router.delete("/{product_id}")
-def delete_product(product_id: int, db: Session = Depends(get_db)):
+def delete_product(
+    product_id: int,
+    db: Session = Depends(get_db),
+    admin=Depends(require_admin)
+):
     product = db.query(Product).filter(
         Product.id == product_id
     ).first()
 
     if not product:
-        raise HTTPException(status_code=404, detail="Product not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+
+    if product.transactions:
+        raise HTTPException(
+            status_code=400,
+            detail="Cannot delete product because inventory transactions exist"
+        )
 
     db.delete(product)
     db.commit()
